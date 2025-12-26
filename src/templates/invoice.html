@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Invoice</title>
+    <link rel="stylesheet" href="../styles/invoice.css" />
+  </head>
+
+  <body>
+    <div class="invoice">
+      <!-- HEADER -->
+      <div class="header">
+        <!-- TOP ROW -->
+        <div class="header-top">
+          <!-- LEFT: Invoice + Paid -->
+          <div class="status">
+            <span class="status-invoice">Invoice</span>
+            <span class="status-paid">Paid</span>
+          </div>
+
+          <!-- RIGHT: Logo -->
+          <img src="{{logoUrl}}" class="logo" />
+        </div>
+
+        <!-- BOTTOM ROW -->
+        <div class="header-bottom">
+          <div><strong>Invoice No #</strong> {{invoiceNumber}}</div>
+          <div>Invoice Date {{invoiceDate}}</div>
+          <div>Due Date {{dueDate}}</div>
+        </div>
+      </div>
+
+      <!-- BILLING -->
+      <div class="billing">
+        <div class="bill-box">
+          <div class="title">Billed By</div>
+          <div class="name">{{sellerName}}</div>
+          <div class="text">{{sellerAddress}}</div>
+          <div>GSTIN: {{sellerGSTIN}}</div>
+          <div>PAN: {{sellerPAN}}</div>
+          <div>Email: {{sellerEmail}}</div>
+          <div>Phone: {{sellerPhone}}</div>
+        </div>
+
+        <div class="bill-box">
+          <div class="title">Billed To</div>
+          <div class="name">{{buyerName}}</div>
+          <div class="text">{{buyerAddress}}</div>
+          <div>GSTIN: {{buyerGSTIN}}</div>
+          <div>PAN: {{buyerPAN}}</div>
+          <div>Email: {{buyerEmail}}</div>
+          <div>Phone: {{buyerPhone}}</div>
+        </div>
+      </div>
+
+      <!-- ITEMS TABLE -->
+      <table class="items">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>GST RATE</th>
+            <th>Quantity</th>
+            <th>Rate</th>
+            <th>Amount</th>
+            <th>CGST</th>
+            <th>SGST</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#items}}
+          <tr>
+            <td>
+              {{description}}<br />
+              <span class="hsn">(HSN/SAC: {{hsnSac}})</span>
+            </td>
+            <td>{{gstRate}}</td>
+            <td>{{quantity}}</td>
+            <td>{{rate}}</td>
+            <td>{{amount}}</td>
+            <td>{{cgst}}</td>
+            <td>{{sgst}}</td>
+            <td>{{total}}</td>
+          </tr>
+          {{/items}}
+        </tbody>
+      </table>
+      <div class="lower-row">
+        <!-- BANK + SHIPPING -->
+        <div class="bank-ship">
+          <div class="bank">
+            <div class="title">Bank Details</div>
+            <div>Name: {{accountName}}</div>
+            <div>Account No.: {{accountNumber}}</div>
+            <div>IFSC: {{ifsc}}</div>
+            <div>Bank: {{bankName}}</div>
+            <div class="scan">Scan to pay {{payableAmount}}</div>
+          </div>
+
+          <div class="ship">
+            <div class="title">Ship To</div>
+            <div>{{shippingAddress}}</div>
+          </div>
+        </div>
+
+        <!-- TOTALS -->
+        <div class="totals">
+          <div><span>Subtotal:</span><span>{{subtotal}}</span></div>
+          <div><span>CGST:</span><span>{{cgstTotal}}</span></div>
+          <div><span>SGST:</span><span>{{sgstTotal}}</span></div>
+          <div>
+            <span>Additional Charges:</span><span>{{additionalCharges}}</span>
+          </div>
+          <div>
+            <span>Shipping Charges:</span><span>{{shippingCharges}}</span>
+          </div>
+          <div><span>Discount:</span><span>{{discount}}</span></div>
+          <div class="grand">
+            <span>Total (INR):</span>
+            <span>{{grandTotal}}</span>
+          </div>
+        </div>
+      </div>
+      <!-- PAYMENT -->
+      {{#payments}}
+      <div class="payment">
+        <div class="title">Payments</div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Mode</th>
+              <th>Amount Received</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#payments}}
+            <tr>
+              <td>{{date}}</td>
+              <td>{{mode}}</td>
+              <td>{{amount}}</td>
+            </tr>
+            {{/payments}}
+          </tbody>
+        </table>
+      </div>
+      {{/payments}}
+
+      <!-- TERMS -->
+      <div class="terms">
+        <div class="title">Terms & Conditions</div>
+        <p>
+          (1) All payments should be made as per agreed terms. (2) 24% interest
+          will be charged after due date. (3) Payments by payee's A/C Order
+          Cheque or Sagar Draft Only. (4) No allowance for short or measures
+          unless notice of same given on the receipt of goods. (5) Our risk and
+          responsibility ceases on dispatch of the goods from godown. (6) Goods
+          once sold out cannot be return back under any circumstances. (7)
+          Subject to Sagar Jurisdiction
+        </p>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">Powered by billoora.com</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,469 @@
+/* =====================================================
+   INVOICE EDITOR - COMPONENTS & INTERACTIONS
+   Form controls, buttons, inputs, animations, hover effects
+===================================================== */
+
+/* =====================================================
+   FORM HEADER WITH DOWNLOAD BUTTON
+===================================================== */
+
+/* NEW HEADER ROW STYLES */
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  margin: 0;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border-radius: var(--radius) var(--radius) 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.form-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: none;
+  -webkit-text-fill-color: white;
+  color: white;
+  border: none;
+  padding: 0;
+}
+
+/* NEW HEADER BUTTON */
+.download-btn-header {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+  min-height: 42px;
+  font-family: inherit;
+}
+
+.download-btn-header:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.download-btn-header:active {
+  transform: translateY(0);
+}
+
+.download-btn-header svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+/* COMPLETELY REMOVE THE OLD BUTTON */
+.invoice-card.form-panel .invoice-btn {
+  display: none !important;
+}
+
+/* ---------- SECTION HEADINGS ---------- */
+.invoice-card h3 {
+  margin: 14px 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--primary), transparent) 1;
+  padding-bottom: 6px;
+  position: relative;
+  padding-left: 20px;
+  padding-right: 20px;
+  margin-left: -20px;
+  margin-right: -20px;
+}
+
+.invoice-card h3::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  bottom: -2px;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 0.3s ease;
+}
+
+.invoice-card h3:hover::before {
+  width: 100px;
+}
+
+/* ---------- LABELS ---------- */
+.invoice-card label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  transition: color 0.2s;
+}
+
+/* Hide labels only for file uploads */
+.file-upload-wrapper label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ---------- INPUTS ---------- */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: white;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+  transform: translateY(-1px);
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--primary);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+
+/* ---------- ERRORS ---------- */
+.error {
+  font-size: 11px;
+  color: #ef4444;
+  margin-top: 3px;
+  font-weight: 500;
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* OLD BUTTON - HIDDEN */
+.invoice-btn {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  width: calc(100% - 40px);
+  margin: 16px 20px;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+  position: relative;
+}
+
+.invoice-btn:hover {
+  background: linear-gradient(135deg, var(--primary-hover), var(--accent));
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(99, 102, 241, 0.4);
+}
+
+.invoice-btn:active {
+  transform: translateY(0);
+}
+
+/* ---------- FILE UPLOAD COMPONENTS ---------- */
+.file-upload-wrapper {
+  position: relative;
+  margin: 6px 0;
+}
+
+.file-upload-box {
+  width: 100%;
+  height: 45px;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fefeff, #f8fafc);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.file-upload-box:hover {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, #fff, #f1f5f9);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.12);
+}
+
+.file-upload-box svg {
+  width: 24px;
+  height: 24px;
+  color: var(--primary);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.file-upload-box:hover svg {
+  transform: scale(1.05);
+}
+
+.file-upload-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.file-upload-box input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* When file is selected */
+.file-upload-box.has-file {
+  border-style: solid;
+  border-color: var(--success);
+  background-size: contain;
+  background-position: left center;
+  background-repeat: no-repeat;
+  justify-content: flex-start;
+  padding-left: 55px;
+}
+
+.file-upload-box.has-file .file-upload-text {
+  background: transparent;
+  color: var(--success);
+  position: static;
+  transform: none;
+}
+
+.file-upload-box.has-file svg {
+  display: none;
+}
+
+/* QR Code specific icon */
+.qr-icon {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* ---------- ADD/REMOVE BUTTONS ---------- */
+.item-add-btn,
+.item-remove-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+}
+
+.item-add-btn {
+  background: linear-gradient(135deg, var(--success), #059669);
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  flex: 1;
+}
+
+.item-add-btn:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+.item-add-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.item-remove-btn {
+  background: transparent;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.item-remove-btn:hover {
+  background: #fee2e2;
+  border-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+.item-add-btn {
+  background: linear-gradient(135deg, var(--success), #059669) !important;
+  color: white !important;
+  border: none !important;
+  padding: 8px 14px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  flex: 1 !important;
+  min-width: 120px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+}
+
+.item-add-btn:hover {
+  background: linear-gradient(135deg, #059669, #047857) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4) !important;
+}
+
+.item-row {
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #fefeff, #f8fafc);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.item-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  border-radius: 10px 0 0 10px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.item-row:hover {
+  border-color: var(--primary);
+  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.15);
+  transform: translateX(4px);
+}
+
+.item-row:hover::before {
+  opacity: 1;
+}
+
+.item-row button[type="button"]:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+/* Meta */
+.item-meta {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Add/Remove Buttons */
+.item-add-btn,
+.item-remove-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+}
+
+.item-add-btn {
+  background: linear-gradient(135deg, var(--success), #059669) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  flex: 1;
+}
+
+.item-add-btn:hover {
+  background: linear-gradient(135deg, #059669, #047857) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}

@@ -1,0 +1,342 @@
+/* ================= ROOT VARIABLES ================= */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Text */
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a5568;
+
+  /* Headings (NEW – REQUIRED) */
+  --heading-violet: #6e4ac2;
+
+  /* Accents */
+  --accent-primary: #2d3748;
+  --accent-secondary: #4c51bf;
+
+  /* Status / Amounts */
+  --status-paid: #38a169;
+  --amount-positive: #38a169;
+  --amount-total: #2b6cb0;
+
+  /* Tables */
+  --table-border: #e2e8f0;
+  --table-header-bg: #f7fafc;
+  --table-row-alt: #f8fafc;
+
+  /* Brand */
+  --brand-color: #4f46e5;
+
+  /* Backgrounds */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #edf2f7;
+}
+
+/* ================= BASE ================= */
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.invoice {
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 8px 12px 8px;
+  background: var(--bg-primary);
+}
+
+/* ================= HEADER (FINAL FIX) ================= */
+/* ================= STATUS (INVOICE + PAID SPLIT) ================= */
+
+/* Invoice text */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+}
+.status-invoice {
+  font-size: 25px;
+  font-weight: 800;
+  color: #2008be;
+  line-height: 1;
+}
+/* Paid badge */
+.status-paid {
+  background-color: var(--status-paid); /* Green */
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-top: 5px;
+}
+
+/* ================= HEADER (FINAL FIX) ================= */
+.header {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--table-border);
+  padding: 16px;
+}
+
+/* TOP ROW: Status left, logo right */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* LOGO */
+.logo {
+  height: 65px;
+  width: 65px;
+  background: white;
+  border: 1px solid var(--table-border);
+  padding: 6px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* BOTTOM ROW: invoice meta in ONE line */
+.header-bottom {
+  display: flex;
+  gap: 24px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--heading-violet);
+  font-weight: 600;
+  justify-content: space-between;
+}
+
+/* Optional: make values darker */
+.header-bottom strong {
+  color: var(--heading-violet);
+}
+
+/* ================= BILLING ================= */
+.billing {
+  display: flex;
+  justify-content: space-between;
+  margin: 24px 0;
+  gap: 16px;
+}
+
+.bill-box {
+  width: 48%;
+  background: #f0e8ff;
+  border: 1px solid var(--table-border);
+}
+
+.bill-box > div {
+  padding: 2px 10px;
+}
+
+/* Billed By / Billed To */
+.title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--heading-violet);
+  margin-bottom: 6px;
+}
+
+.name {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.text {
+  color: var(--text-secondary);
+}
+
+/* ================= ITEMS TABLE ================= */
+.items {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+}
+
+/* Violet header row */
+.items thead {
+  background-color: var(--accent-secondary);
+}
+
+.items thead th {
+  color: #ffffff;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.items th,
+.items td {
+  border: 1px solid var(--table-border);
+  padding: 6px;
+
+  width: 12.5%;
+  text-align: center;
+}
+
+.items th:first-child,
+.items td:first-child {
+  text-align: left;
+}
+
+.items tbody tr:nth-child(even) {
+  background-color: var(--table-row-alt);
+}
+
+.items tbody tr:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.items td:nth-child(5),
+.items td:nth-child(8) {
+  color: var(--amount-total);
+  font-weight: 600;
+}
+
+.hsn {
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+/* ================= BANK + TOTALS ROW ================= */
+.lower-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* ================= BANK & SHIPPING ================= */
+.bank-ship {
+  display: flex;
+  gap: 16px;
+  width: 65%;
+}
+
+.bank,
+.ship {
+  width: 50%;
+  background: #f0e8ff;
+  border: 1px solid var(--table-border);
+  padding: 10px;
+}
+
+/* Scan to pay */
+.scan {
+  margin-top: 8px;
+  color: var(--brand-color);
+  background-color: var(--bg-secondary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+/* ================= TOTALS ================= */
+.totals {
+  width: 32%;
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--table-border);
+  padding: 4px 0;
+}
+
+.totals span:first-child {
+  color: var(--heading-violet);
+  font-weight: 600;
+}
+
+.totals span:last-child {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.grand {
+  background-color: var(--table-header-bg);
+  border-top: 2px solid var(--heading-violet);
+  padding: 6px 0;
+}
+
+.grand span:last-child {
+  color: var(--amount-total);
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+/* ================= PAYMENT ================= */
+.payment table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.payment table th {
+  background-color: var(--table-header-bg);
+  color: var(--heading-violet);
+  font-weight: 700;
+}
+
+.payment th,
+.payment td {
+  border: 1px solid var(--table-border);
+  padding: 6px;
+  text-align: center;
+}
+
+.payment td:last-child {
+  color: var(--amount-positive);
+  font-weight: 600;
+}
+
+/* ================= TERMS ================= */
+.terms {
+  background-color: var(--bg-secondary);
+  border-left: 4px solid var(--heading-violet);
+  padding: 10px;
+  margin-top: 24px;
+}
+
+.terms .title {
+  color: var(--heading-violet);
+  font-weight: 700;
+}
+
+.terms p {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  background-color: var(--accent-primary);
+  color: white;
+  text-align: center;
+  padding: 8px;
+  margin-top: 24px;
+  font-size: 9px;
+  height: min-content;
+}
