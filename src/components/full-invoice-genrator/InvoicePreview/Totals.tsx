@@ -1,6 +1,10 @@
 "use client";
+import { useCurrencyStore } from "@/store/currencyStore";
 
 export default function Totals({ data }: { data: any }) {
+  const { code, symbol } = useCurrencyStore();
+  const isIndia = code === "INR";
+
   return (
     <div className="lower-row">
       {/* BANK + SHIPPING */}
@@ -11,7 +15,10 @@ export default function Totals({ data }: { data: any }) {
           <div>Account No.: {data.accountNumber}</div>
           <div>IFSC: {data.ifsc}</div>
           <div>Bank: {data.bankName}</div>
-          <div className="scan">Scan to pay {data.payableAmount}</div>
+
+          {data.bankQrUrl && (
+            <img src={data.bankQrUrl} alt="QR Code" className="bank-qr" />
+          )}
         </div>
 
         <div className="ship">
@@ -24,31 +31,54 @@ export default function Totals({ data }: { data: any }) {
       <div className="totals">
         <div>
           <span>Subtotal:</span>
-          <span>{data.subtotal}</span>
+          <span>
+            {symbol} {data.subtotal}
+          </span>
         </div>
-        <div>
-          <span>CGST:</span>
-          <span>{data.cgstTotal}</span>
-        </div>
-        <div>
-          <span>SGST:</span>
-          <span>{data.sgstTotal}</span>
-        </div>
+
+        {isIndia && (
+          <>
+            <div>
+              <span>CGST:</span>
+              <span>
+                {symbol} {data.cgstTotal}
+              </span>
+            </div>
+            <div>
+              <span>SGST:</span>
+              <span>
+                {symbol} {data.sgstTotal}
+              </span>
+            </div>
+          </>
+        )}
+
         <div>
           <span>Additional Charges:</span>
-          <span>{data.additionalCharges}</span>
+          <span>
+            {symbol} {data.additionalCharges}
+          </span>
         </div>
+
         <div>
           <span>Shipping Charges:</span>
-          <span>{data.shippingCharges}</span>
+          <span>
+            {symbol} {data.shippingCharges}
+          </span>
         </div>
+
         <div>
           <span>Discount:</span>
-          <span>{data.discount}</span>
+          <span>
+            {symbol} {data.discount}
+          </span>
         </div>
+
         <div className="grand">
-          <span>Total (INR):</span>
-          <span>{data.grandTotal}</span>
+          <span>Total ({code}):</span>
+          <span>
+            {symbol} {data.grandTotal}
+          </span>
         </div>
       </div>
     </div>

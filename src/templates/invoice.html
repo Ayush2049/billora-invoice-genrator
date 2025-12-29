@@ -94,7 +94,12 @@
             <div>Account No.: {{accountNumber}}</div>
             <div>IFSC: {{ifsc}}</div>
             <div>Bank: {{bankName}}</div>
-            <div class="scan">Scan to pay {{payableAmount}}</div>
+
+            {{#bankQrUrl}}
+            <img src="{{bankQrUrl}}" class="bank-qr" />
+            {{/bankQrUrl}}
+
+            <div class="scan">Scan to pay {{grandTotal}}</div>
           </div>
 
           <div class="ship">

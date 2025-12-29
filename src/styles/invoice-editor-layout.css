@@ -128,14 +128,29 @@
 
 /* ---------- PREVIEW PANEL ---------- */
 .invoice-card.invoice-preview {
+  border-top: 1px solid #e5e7eb;
+  position: relative;
   background: linear-gradient(135deg, #f8fafc, #e0e7ff);
   overflow-y: auto;
   padding: 12px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  border-top: 1px solid #e5e7eb;
 }
+.invoice-card.invoice-preview::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
 
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(90deg, #ca72b2, #c187d3, #9333ea);
+
+  pointer-events: none;
+}
 /* =====================================================
    FORM ROW SYSTEM
 ===================================================== */
@@ -387,4 +402,20 @@
   .invoice-card.form-panel > *:first-child:not(.form-header) {
     margin-top: 16px;
   }
+}
+
+/* =========================================
+   SECTION LABEL LEFT SPACING (CORRECT FIX)
+========================================= */
+
+.invoice-card.form-panel h3 {
+  /* ✅ THIS is the key: space from left */
+  margin-left: 12px;
+}
+/* =========================================
+   FIX H3 UNDERLINE ALIGNMENT AFTER LEFT MARGIN
+========================================= */
+
+.invoice-card.form-panel h3::before {
+  left: 12px; /* match margin-left */
 }

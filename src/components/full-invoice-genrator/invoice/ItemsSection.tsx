@@ -1,3 +1,5 @@
+import { useCurrencyStore } from "@/store/currencyStore";
+
 type ItemsSectionProps = {
   items: any[];
   addItem: () => void;
@@ -50,6 +52,9 @@ function ItemRow({
   removeItem,
   addItem,
 }: ItemRowProps) {
+  const { code, symbol } = useCurrencyStore();
+  const isIndia = code === "INR";
+
   return (
     <div className="item-row">
       {/* Description + HSN/SAC */}
@@ -64,18 +69,20 @@ function ItemRow({
           />
         </div>
 
-        <div className="inline-field">
-          <label>HSN/SAC</label>
-          <input
-            type="text"
-            placeholder="Code"
-            value={item.hsnSac}
-            onChange={(e) => updateItem(index, "hsnSac", e.target.value)}
-          />
-        </div>
+        {isIndia && (
+          <div className="inline-field">
+            <label>HSN / SAC</label>
+            <input
+              type="text"
+              placeholder="Code"
+              value={item.hsnSac}
+              onChange={(e) => updateItem(index, "hsnSac", e.target.value)}
+            />
+          </div>
+        )}
       </div>
 
-      {/* Qty / Rate / GST */}
+      {/* Qty / Rate / Tax */}
       <div className="item-grid">
         <div className="inline-field">
           <label>Quantity</label>
@@ -88,7 +95,7 @@ function ItemRow({
         </div>
 
         <div className="inline-field">
-          <label>Rate (₹)</label>
+          <label>Rate {symbol && `(${symbol})`}</label>
           <input
             type="number"
             placeholder="0.00"
@@ -98,7 +105,7 @@ function ItemRow({
         </div>
 
         <div className="inline-field">
-          <label>GST (%)</label>
+          <label>{isIndia ? "GST (%)" : "Tax (%)"}</label>
           <input
             type="number"
             placeholder="0"
@@ -110,8 +117,19 @@ function ItemRow({
 
       {/* Calculated amounts */}
       <div className="item-meta">
-        Amount: ₹{item.amount.toFixed(2)} | CGST: ₹{item.cgst.toFixed(2)} |
-        SGST: ₹{item.sgst.toFixed(2)} | Total: ₹{item.total.toFixed(2)}
+        Amount: {symbol} {item.amount.toFixed(2)}{" "}
+        {isIndia ? (
+          <>
+            | CGST: {symbol} {item.cgst.toFixed(2)} | SGST: {symbol}{" "}
+            {item.sgst.toFixed(2)}
+          </>
+        ) : (
+          <>
+            | Tax: {symbol} {(item.cgst + item.sgst).toFixed(2)}
+          </>
+        )}
+        {" | "}
+        Total: {symbol} {item.total.toFixed(2)}
       </div>
 
       {/* ACTION BUTTONS ROW */}

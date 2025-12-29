@@ -12,6 +12,7 @@ export default function SellerForm({ form, errors, update }: Props) {
       <h3>Billed By (Seller)</h3>
 
       <ValidatedInput
+        name="sellerName"
         label="Seller Name"
         value={form.sellerName}
         error={errors.sellerName}
@@ -19,12 +20,14 @@ export default function SellerForm({ form, errors, update }: Props) {
       />
 
       <ValidatedInput
+        name="sellerAddress"
         label="Seller Address"
         value={form.sellerAddress}
         onChange={(v) => update("sellerAddress", v)}
       />
 
       <ValidatedInput
+        name="sellerEmail"
         label="Seller Email"
         type="email"
         value={form.sellerEmail}
@@ -33,6 +36,7 @@ export default function SellerForm({ form, errors, update }: Props) {
       />
 
       <ValidatedInput
+        name="sellerPhone"
         label="Seller Phone"
         value={form.sellerPhone}
         error={errors.sellerPhone}
@@ -41,12 +45,14 @@ export default function SellerForm({ form, errors, update }: Props) {
       />
 
       <ValidatedInput
+        name="sellerGSTIN"
         label="GSTIN"
         value={form.sellerGSTIN}
         onChange={(v) => update("sellerGSTIN", v)}
       />
 
       <ValidatedInput
+        name="sellerPAN"
         label="PAN"
         value={form.sellerPAN}
         onChange={(v) => update("sellerPAN", v)}

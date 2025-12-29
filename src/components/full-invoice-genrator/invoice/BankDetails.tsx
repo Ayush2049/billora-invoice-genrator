@@ -20,6 +20,7 @@ export function ItemRow({ item, index, updateItem, removeItem }: ItemRowProps) {
       {/* DESCRIPTION + HSN */}
       <div className="item-desc">
         <ValidatedInput
+          name={`item-${index}-description`}
           label="Item Description"
           placeholder="Enter item description"
           value={item.description || ""}
@@ -27,6 +28,7 @@ export function ItemRow({ item, index, updateItem, removeItem }: ItemRowProps) {
         />
 
         <ValidatedInput
+          name={`item-${index}-hsn`}
           label="HSN / SAC"
           placeholder="HSN code"
           value={item.hsnSac || ""}
@@ -37,6 +39,7 @@ export function ItemRow({ item, index, updateItem, removeItem }: ItemRowProps) {
       {/* NUMBERS ROW */}
       <div className="item-grid">
         <ValidatedInput
+          name={`item-${index}-gst`}
           label="GST Rate"
           placeholder="GST %"
           value={displayValue(item.gstRate)}
@@ -47,6 +50,7 @@ export function ItemRow({ item, index, updateItem, removeItem }: ItemRowProps) {
         />
 
         <ValidatedInput
+          name={`item-${index}-qty`}
           label="Quantity"
           placeholder="Qty"
           value={displayValue(item.quantity)}
@@ -57,6 +61,7 @@ export function ItemRow({ item, index, updateItem, removeItem }: ItemRowProps) {
         />
 
         <ValidatedInput
+          name={`item-${index}-rate`}
           label="Rate"
           placeholder="Rate"
           value={displayValue(item.rate)}
@@ -98,6 +103,7 @@ export default function BankDetails({
       {/* ROW 1 */}
       <div className="form-row two-col">
         <ValidatedInput
+          name="bankAccountName"
           label="Account Holder Name"
           placeholder="Enter account holder name"
           value={form.bankAccountName}
@@ -105,6 +111,7 @@ export default function BankDetails({
         />
 
         <ValidatedInput
+          name="bankName"
           label="Bank Name"
           placeholder="Enter bank name"
           value={form.bankName}
@@ -115,6 +122,7 @@ export default function BankDetails({
       {/* ROW 2 */}
       <div className="form-row two-col">
         <ValidatedInput
+          name="bankAccountNo"
           label="Account Number"
           placeholder="Enter account number"
           value={form.bankAccountNo}
@@ -122,6 +130,7 @@ export default function BankDetails({
         />
 
         <ValidatedInput
+          name="bankIFSC"
           label="IFSC Code"
           placeholder="Enter IFSC code"
           value={form.bankIFSC}
@@ -131,6 +140,7 @@ export default function BankDetails({
 
       {/* SHIP TO (FULL WIDTH) */}
       <ValidatedInput
+        name="shippingAddress"
         label="Ship To Address"
         placeholder="Enter shipping address"
         value={form.shippingAddress}

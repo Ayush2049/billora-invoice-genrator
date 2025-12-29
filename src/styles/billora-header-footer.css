@@ -1,0 +1,242 @@
+/* =====================================================
+   BILLORA — HEADER & FOOTER (GLOBAL BRAND LAYOUT)
+   Safe to use across the app
+===================================================== */
+
+/* ---------------- HEADER ---------------- */
+
+.billora-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 2px solid transparent;
+}
+
+.billora-header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.billora-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.billora-logo {
+  height: 40px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  display: block;
+}
+
+.billora-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.2px;
+}
+
+.billora-tagline {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #2563eb, #7c3aed, #9333ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------------- FOOTER ---------------- */
+
+.billora-footer {
+  background: linear-gradient(180deg, #1a2332 0%, #0d1117 100%);
+  border-top: 2px solid #2dd4bf;
+  position: relative;
+}
+
+.billora-footer > .container {
+  padding: 64px 24px 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* GRID */
+
+.billora-footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, 1fr);
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 1024px) {
+  .billora-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .billora-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* COLUMNS */
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  gap: 10px;
+}
+
+/* BRAND COLUMN (logo stays untouched) */
+.footer-col:first-child {
+  gap: 6px;
+}
+
+/* ✅ ALIGN COLUMN LABELS WITH LOGO TOP EDGE */
+.footer-col:not(:first-child) {
+  padding-top: 18px; /* 🔽 pushes labels down to logo top */
+}
+
+/* HEADINGS */
+
+.footer-col h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2dd4bf;
+  letter-spacing: 0.5px;
+  position: relative;
+  padding-bottom: 12px;
+  margin: 0 0 24px 0;
+  text-shadow: 0 2px 8px rgba(45, 212, 191, 0.4);
+}
+
+.footer-col h4::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: #2dd4bf;
+  border-radius: 2px;
+}
+
+/* LOGO — NATURAL SIZE (UNCHANGED) */
+
+.footer-logo {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  margin: 0;
+}
+
+/* TAGLINE — TIGHT SPACING */
+
+.footer-tagline {
+  font-size: 1rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+  max-width: 320px;
+  font-weight: 400;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  margin: 2px 0 0 0;
+}
+
+/* LINKS */
+
+.footer-col a {
+  color: #f1f5f9;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.footer-col a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #2dd4bf;
+  transition: width 0.3s ease;
+}
+
+.footer-col a:hover {
+  color: #2dd4bf;
+  padding-left: 8px;
+}
+
+.footer-col a:hover::after {
+  width: 100%;
+}
+
+/* PARAGRAPHS */
+
+.footer-col p {
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.footer-col p:not(.footer-tagline) {
+  margin-bottom: 20px;
+}
+
+/* BOTTOM */
+
+.billora-footer-bottom {
+  border-top: 1px solid rgba(45, 212, 191, 0.2);
+  padding: 40px 0 36px;
+  background: rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.billora-footer-bottom p {
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.footer-disclaimer {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .billora-footer-bottom {
+    text-align: center;
+  }
+}
+/* ❌ Remove underline beneath logo (brand column only) */
+.footer-col:first-child h4::after {
+  display: none;
+}

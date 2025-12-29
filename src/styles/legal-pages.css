@@ -1,0 +1,158 @@
+/* =====================================================
+   BILLORA — LEGAL PAGES (Two Column Layout)
+   Privacy Policy | Terms | FAQ
+===================================================== */
+
+.legal-page {
+  min-height: calc(100vh - 160px);
+  background: #ffffff;
+  padding: 64px 24px;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.legal-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 3fr 1fr; /* 75% | 25% */
+  gap: 48px;
+  align-items: start;
+}
+
+/* ===== LEFT CONTENT ===== */
+.legal-content {
+  min-width: 0;
+}
+
+.legal-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.legal-subtitle {
+  font-size: 1.05rem;
+  color: #475569;
+  margin-bottom: 12px;
+  max-width: 720px;
+}
+
+.legal-updated {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-bottom: 36px;
+}
+
+/* ===== CONTENT SECTIONS ===== */
+.legal-section {
+  margin-bottom: 42px;
+}
+
+.legal-section h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.legal-section p {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+.legal-section ul {
+  padding-left: 20px;
+  margin-top: 12px;
+}
+
+.legal-section li {
+  font-size: 0.95rem;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+/* ===== RIGHT SIDEBAR ===== */
+.legal-sidebar {
+  position: sticky;
+  top: 96px; /* below header */
+  align-self: start;
+
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.sidebar-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 16px;
+  letter-spacing: 0.6px;
+}
+
+.legal-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.legal-sidebar li {
+  margin-bottom: 10px;
+}
+
+.legal-sidebar a {
+  font-size: 0.9rem;
+  color: #334155;
+  text-decoration: none;
+  display: block;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.legal-sidebar a:hover {
+  background: #e0e7ff;
+  color: #1d4ed8;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .legal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .legal-sidebar {
+    position: relative;
+    top: 0;
+    margin-top: 40px;
+  }
+}
+/* ================================
+   REMOVE HORIZONTAL LINES
+   (Privacy / Terms / FAQ)
+================================ */
+
+/* Kill any <hr> rendered by markdown or JSX */
+.legal-content hr,
+.legal-section hr {
+  display: none;
+  border: none;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Safety: remove accidental borders between sections */
+.legal-section {
+  border: none;
+}
