@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import CurrencySelector from "@/components/currency/CurrencySelector";
 
 import InvoiceDetails from "@/components/full-invoice-genrator/invoice/InvoiceDetails";
 import LogoUpload from "@/components/full-invoice-genrator/invoice/LogoUpload";
@@ -269,10 +270,16 @@ export default function Page() {
         <div className="invoice-card form-panel">
           <div className="form-header">
             <h2>Invoice Form</h2>
-            <button className="download-btn-header" onClick={downloadPdf}>
-              <svg>...</svg> INVOICE PDF
-            </button>
+
+            <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+              <CurrencySelector />
+
+              <button className="download-btn-header" onClick={downloadPdf}>
+                <svg>...</svg> DOWNLOAD INVOICE PDF
+              </button>
+            </div>
           </div>
+
           <InvoiceDetails form={form} errors={errors} update={update} />
           <LogoUpload logoUrl={form.logoUrl} onUpload={handleLogo} />
 

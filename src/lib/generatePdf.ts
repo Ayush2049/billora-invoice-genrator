@@ -1,8 +1,9 @@
+import { clear } from "console";
 import puppeteer from "puppeteer";
 
 export async function generatePdf(html: string) {
   const browser = await puppeteer.launch({
-    headless: "new",
+    headless: true, // ✅ FIX
   });
 
   const page = await browser.newPage();
@@ -11,12 +12,10 @@ export async function generatePdf(html: string) {
   const pdf = await page.pdf({
     format: "A4",
     printBackground: true,
-
-    // 🔥 THIS FIXES THE BOTTOM GAP
     margin: {
       top: "1mm",
       right: "1mm",
-      bottom: "1mm", // reduce this if still large
+      bottom: "1mm",
       left: "1mm",
     },
   });

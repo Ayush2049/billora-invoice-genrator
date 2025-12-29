@@ -12,7 +12,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 20px;
+  padding: 1px 20px;
   margin: 0;
   background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: white;
@@ -28,6 +28,7 @@
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.5px;
+  line-height: 1.2;
   background: none;
   -webkit-text-fill-color: white;
   color: white;
@@ -37,17 +38,26 @@
 
 /* NEW HEADER BUTTON */
 .download-btn-header {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* keep layout same */
+
   background: rgba(255, 255, 255, 0.15);
   color: white;
   border: 2px solid rgba(255, 255, 255, 0.3);
-  padding: 10px 18px;
+
+  padding: 6px 11px; /* unchanged visual size */
+  white-space: nowrap;
+
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.2;
+
+  margin: 9px 0;
   cursor: pointer;
   transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
+
   gap: 8px;
   backdrop-filter: blur(10px);
   min-height: 42px;
@@ -67,6 +77,7 @@
 
 .download-btn-header svg {
   width: 16px;
+  margin-left: -14px;
   height: 16px;
   stroke: currentColor;
   flex-shrink: 0;
@@ -90,6 +101,7 @@
   border-image: linear-gradient(90deg, var(--primary), transparent) 1;
   padding-bottom: 6px;
   position: relative;
+
   padding-left: 20px;
   padding-right: 20px;
   margin-left: -20px;
@@ -117,6 +129,7 @@
   font-size: 11px;
   font-weight: 600;
   color: var(--text);
+
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 4px;
@@ -363,7 +376,7 @@ textarea {
 }
 
 .item-remove-btn:hover {
-  background: #fee2e2;
+  background: #b327a9;
   border-color: #dc2626;
   transform: translateY(-1px);
 }
@@ -427,9 +440,30 @@ textarea {
 .item-row:hover::before {
   opacity: 1;
 }
-
+/* 
 .item-row button[type="button"]:hover {
   background: linear-gradient(135deg, #dc2626, #b91c1c);
+} */
+
+/* ===============================
+   REMOVE BUTTON — FINAL COLOR
+================================ */
+
+.item-remove-btn {
+  background: #eff6f5; /* light red background */
+  color: #b91c1c; /* deep red text */
+  border: 1px solid #fecaca;
+}
+
+.item-remove-btn:hover {
+  background: #dc2626; /* solid red on hover */
+  color: #ffffff;
+  border-color: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.item-remove-btn:active {
+  background: #b91c1c;
 }
 
 /* Meta */
@@ -466,4 +500,86 @@ textarea {
   background: linear-gradient(135deg, #059669, #047857) !important;
   transform: translateY(-2px) !important;
   box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+/* ===============================
+   DROPDOWN VISIBILITY FIX
+================================ */
+
+/* Base select */
+.form-header select,
+.invoice-card select {
+  background: #ffffff;
+  color: #1e293b;
+}
+
+/* Dropdown options */
+.form-header select option,
+.invoice-card select option {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  font-weight: 500;
+}
+
+/* Hover / selected option */
+.form-header select option:hover,
+.invoice-card select option:checked {
+  background: #e0e7ff !important;
+  color: #1e293b !important;
+}
+/* ===============================
+   FIRST-LOAD SEQUENTIAL ANIMATION
+   (CSS-only, runs once)
+================================ */
+
+/* Hide everything initially */
+.invoice > * {
+  opacity: 0;
+}
+
+/* Base animation */
+@keyframes typeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sequence */
+.invoice .header {
+  animation: typeReveal 0.6s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.invoice .billing {
+  animation: typeReveal 0.6s ease-out forwards;
+  animation-delay: 0.9s;
+}
+
+.invoice .items {
+  animation: typeReveal 0.6s ease-out forwards;
+  animation-delay: 1.6s;
+}
+
+.invoice .lower-row {
+  animation: typeReveal 0.6s ease-out forwards;
+  animation-delay: 2.3s;
+}
+
+.invoice .payment {
+  animation: typeReveal 0.6s ease-out forwards;
+  animation-delay: 3s;
+}
+
+.invoice .terms {
+  animation: typeReveal 0.6s ease-out forwards;
+  animation-delay: 3.7s;
+}
+
+.invoice .footer {
+  animation: typeReveal 0.6s ease-out forwards;
+  animation-delay: 4.4s;
 }

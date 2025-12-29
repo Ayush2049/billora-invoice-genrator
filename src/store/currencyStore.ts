@@ -1,13 +1,23 @@
 import { create } from "zustand";
+import { CURRENCIES } from "@/lib/currencies";
 
 type CurrencyState = {
   code: string;
   symbol: string;
-  setCurrency: (code: string, symbol: string) => void;
+  setCurrencyByCode: (code: string) => void;
 };
 
 export const useCurrencyStore = create<CurrencyState>((set) => ({
   code: "INR",
   symbol: "₹",
-  setCurrency: (code, symbol) => set({ code, symbol }),
+
+  setCurrencyByCode: (code) => {
+    const found = CURRENCIES.find((c) => c.code === code);
+    if (!found) return;
+
+    set({
+      code: found.code,
+      symbol: found.symbol,
+    });
+  },
 }));

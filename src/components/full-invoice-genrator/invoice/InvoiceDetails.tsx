@@ -27,6 +27,7 @@ export default function InvoiceDetails({ form, update, errors }: Props) {
         </div>
 
         <ValidatedInput
+          name="invoiceDate"
           type="date"
           label="Invoice Date"
           value={form.invoiceDate}
@@ -34,6 +35,7 @@ export default function InvoiceDetails({ form, update, errors }: Props) {
         />
 
         <ValidatedInput
+          name="dueDate"
           type="date"
           label="Due Date"
           value={form.dueDate}

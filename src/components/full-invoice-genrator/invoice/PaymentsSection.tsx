@@ -1,3 +1,7 @@
+"use client";
+
+import { useCurrencyStore } from "@/store/currencyStore";
+
 type PaymentsSectionProps = {
   payments: any[];
   addPayment: () => void;
@@ -50,6 +54,8 @@ function PaymentRow({
   removePayment,
   addPayment,
 }: PaymentRowProps) {
+  const { symbol, code } = useCurrencyStore();
+
   return (
     <div className="item-row">
       {/* Payment fields in a grid */}
@@ -79,7 +85,7 @@ function PaymentRow({
         </div>
 
         <div className="inline-field">
-          <label>Amount (₹)</label>
+          <label>Amount {symbol && `(${symbol})`}</label>
           <input
             type="number"
             placeholder="0.00"

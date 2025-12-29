@@ -3,7 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "@/styles/invoice-editor-layout.css";
 import "@/styles/invoice-editor-components.css";
-
+import "@/styles/billora-header-footer.css";
+import "@/styles/legal-pages.css";
+import "@/styles/quick-links.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],

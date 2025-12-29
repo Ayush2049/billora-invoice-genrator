@@ -1,0 +1,139 @@
+/* =====================================================
+   BILLORA — QUICK LINKS PAGES (STABLE & APPLYING)
+===================================================== */
+
+.quick-page {
+  min-height: calc(100vh - 160px);
+  padding: 72px 24px;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.quick-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- HERO ---------- */
+.quick-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.quick-subtitle {
+  font-size: 1.05rem;
+  color: #475569;
+  max-width: 760px;
+  line-height: 1.75;
+  margin-bottom: 52px;
+}
+
+/* ---------- SECTIONS ---------- */
+.quick-section {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e5e7eb;
+  padding: 36px;
+  margin-bottom: 36px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+}
+
+.quick-section h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.quick-section p {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.75;
+}
+
+/* ---------- GRID ---------- */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.quick-card {
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
+  border-radius: 16px;
+  padding: 28px;
+  border: 1px solid #e5e7eb;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quick-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(37, 99, 235, 0.18);
+}
+
+.quick-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+.quick-card p {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* ---------- CONTACT ---------- */
+.quick-contact {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.quick-contact-box {
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.quick-contact-box h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.quick-contact-box p {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+  .quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .quick-page {
+    padding: 48px 16px;
+  }
+
+  .quick-title {
+    font-size: 2rem;
+  }
+
+  .quick-section {
+    padding: 24px;
+  }
+}
